@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-233153-2253-SequenceResiduesLieInLowerHalfModuloPrimeSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "26553bd374e3b3ae634d0c4dc182b3e777da0df7a4040e933cd52408ddb88c0a",
+      "source": {
+        "revision": "eaf6198b3297ad7ec42ca1634f78914f1a19d634",
+        "path": "README.md",
+        "sha256": "4ece3a8892231a3227477bad74f995017dbed9e24c6010b2409306b5edf6e101",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "End of printed p. 179 and opening paragraph of p. 180 (PDF pages 9–10). The question begins “Is there a sequence of integers” and continues with the lower-half residue test.",
+        "prior_credit": "Erdős proposed the residue condition and observed that it implies squarefreeness of all pairwise sums. The fixed Erdős Problems entry records the prime-interval obstruction. Wouter van Doorn and Terence Tao give the prime number theorem argument in v1 Remark 9 and v2 Remark 7, crediting that entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite strictly increasing sequence of positive integers $1\\le a_1<a_2<\\cdots$ such that, for every $i\\ge1$ and every prime $p$, the least nonnegative residue $r$ of $a_i$ modulo $p^2$ satisfies $1\\le r<p^2/2$?",
+          "title": "Erdős’s existence question for sequences with residues in the lower half modulo prime squares",
+          "value": "The residue condition would give a single way to avoid each prime square in all pairwise sums. Formalizing its existence question captures how the location of sufficiently large primes obstructs this simultaneous residue condition."
+        },
+        "zh": {
+          "statement": "是否存在无穷严格递增的正整数序列 $1\\le a_1<a_2<\\cdots$，使得对每个 $i\\ge1$ 和每个素数 $p$，$a_i$ 模 $p^2$ 的最小非负余数 $r$ 都满足 $1\\le r<p^2/2$？",
+          "title": "厄尔德什关于素数平方模下半区余数序列的存在性问题",
+          "value": "该余数条件若成立，就能用同一个办法保证所有二元和避开每个素数的平方。形式化这一存在性问题可以精确表达充分大的素数的分布如何排除该余数条件。"
+        }
+      }
+    }
+  }
 }
