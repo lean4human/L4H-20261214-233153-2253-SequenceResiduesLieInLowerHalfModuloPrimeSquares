@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首个实际项在下标一处，可以等于一。第零项固定为零，归入形式化的索引约定。",
+      "clause": "sequence-existence",
+      "conclusion": "从原文序列补入零得到 Lean 的序列对象，从 Lean 对象限制到正下标得到原文的序列对象。两方向保留相同的余数条件。",
+      "definitions": "原文从正下标开始。Lean 的自然数函数以第零项补零，正下标部分沿用原文的下标。",
+      "dependencies": "双向转换只用自然数的线性序、严格单调性与正整数在自然数中的表示。",
+      "hypotheses": "原文要求所有实际项为正整数且严格递增。由 a 0 = 0 和 StrictMono a 可推出任一正下标处的值为正。",
+      "nonvacuity": "定义域有任意大的指标。严格递增的自然数函数自零起满足 a i ≥ i，故对象具有无穷多个不同的实际项。",
+      "quantifiers": "印刷第 179 页末行的存在量词作用于整个无穷序列，Lean 的外层存在量词也取整个自然数函数。",
+      "scope_and_credit": "Erdős 1981 年印刷第 179 页末行提出序列存在性，第 180 页首句接续余数要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = 1 仍须对所有素数检验。i = 0 被排除，因而补入的零值无须满足余数下界。",
+      "clause": "positive-indices",
+      "conclusion": "余数条件对序列从第一项起逐项生效，与原刊第 179 页末行的 for every i 一致。",
+      "definitions": "Lean 的下标零是额外加入的标记。原文的正下标 i 对应 Lean 中相同下标的 a i。",
+      "dependencies": "对应关系仅用自然数下标与 1 ≤ i 这一标准序关系，不要求额外的增长假设。",
+      "hypotheses": "索引的条件 1 ≤ i 与 StrictMono a 同时保留，因而所有实际项及其顺序均受约束。",
+      "nonvacuity": "正下标从一开始且无上限。任何假定的序列都含落在素数定理排除范围内的项。",
+      "quantifiers": "原文的每个下标 i 对应 Lean 中所有满足 1 ≤ i 的自然数下标。",
+      "scope_and_credit": "第 179 页末行写有正下标序列和逐项量词。补零是冻结 Lean 文本的表示约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 必须检验模 4。零、一与合数都不满足 Nat.Prime。",
+      "clause": "every-prime-square",
+      "conclusion": "每个实际项都必须同时通过所有素数平方模的余数检验，冻结声明保留了这一全称范围。",
+      "definitions": "模数为素数 p 的平方 p ^ 2。Nat.Prime 在自然数上表达通常的素数概念。",
+      "dependencies": "此条用 Nat.Prime、自然数幂和自然数取模。素数定理属于后续否证所用的外部结果。",
+      "hypotheses": "仅有素数条件。它保证 p ≥ 2，模数 p² 为正，并允许采用平方根区间得到的任何素数。",
+      "nonvacuity": "最小素数二已能给出实际约束。对充分大的项，素数定理另给一个使上界失败的素数。",
+      "quantifiers": "在每个实际下标下，对所有满足 Nat.Prime p 的 p 施加条件，素数可以逐项取不同的值。",
+      "scope_and_credit": "原刊第 180 页首句写模 p²。Erdős Problems 1103 的补充说明明确展开了每个素数的量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 p² 整除 a_i，标准代表是零而下界失败。若 0 < a_i < p²，标准代表就是 a_i。",
+      "clause": "canonical-residue",
+      "conclusion": "冻结目标检验标准代表本身。若正代表落在原文所给区间，该代表必然就是自然数余数。",
+      "definitions": "正模数 p² 的标准代表同时满足 0 ≤ r < p² 及 a_i ≡ r 模 p²，正是自然数取模的结果。",
+      "dependencies": "此处使用正模数下带余除法的存在性与唯一性。Lean 表面写法是自然数的百分号运算。",
+      "hypotheses": "p 为素数，所以 p² > 0。实际项为正整数，可直接使用自然数上的带余除法。",
+      "nonvacuity": "余数可由具体的 a_i、p 唯一计算。大项的否证正使用 a_i < p² 时 r = a_i 这一事实。",
+      "quantifiers": "每对有效的 i、p 唯一确定一个余数。Lean 以 let 绑定该值，题面以最小非负代表定义同一值。",
+      "scope_and_credit": "印刷第 180 页首句用同余记号写余数条件。van Doorn–Tao 两版均以 t = a_i 为标准代表完成相同的比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 失败，r = 1 满足下界。p = 2 时，余数一也满足严格上界。",
+      "clause": "nonzero-lower-bound",
+      "conclusion": "原刊所印的 1 ≤ t 与 Lean 所写的 1 ≤ r 在标准代表下逐值一致。",
+      "definitions": "余数 r 属于自然数。在此定义域内，1 ≤ r 恰好刻画余数非零。",
+      "dependencies": "排除零只用自然数的序。每个素数平方至少为四，提供了余数一满足整个区间的直接例子。",
+      "hypotheses": "先按素数平方取最小非负代表。余数为零属于定义域内的可能值，随后由此下界排除。",
+      "nonvacuity": "值一对所有素数的标准余数都为一，满足完整的单项条件。无穷序列要求在此之外仍须验证。",
+      "quantifiers": "所有正下标和所有素数都须满足余数下界，且这一要求与严格上界组成同一合取。",
+      "scope_and_credit": "这一端点来自 Erdős 印刷第 180 页首句，冻结稿英文定义段和中文假设均明确保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 时，余数二恰在端点，必须排除。p = 3 时，余数四满足 8 < 9，对应四小于九的一半。",
+      "clause": "open-upper-bound",
+      "conclusion": "Lean 的自然数不等式与原文开上界双向等价，并保留奇素数平方的一半落在两个整数之间的情形。",
+      "definitions": "原文 p²/2 表示通常的半数。乘以正数二得到 2r < p²，并以自然数算术精确表示。",
+      "dependencies": "目标用自然数乘法、幂和严格序表达。证明不存在无穷序列时，素数定理保证开放平方根区间内有素数。",
+      "hypotheses": "比较中的 r 是标准自然数余数，p² 为正。清除分母是乘以正数二，保持不等号方向和严格性。",
+      "nonvacuity": "对充分大的 a_i，存在 p 满足 a_i < p² < 2a_i，故余数 r = a_i 且 2r > p²。",
+      "quantifiers": "严格上界对每个受检验的正下标及每个素数都生效，与余数下界同时成立。",
+      "scope_and_credit": "印刷第 180 页首句的上界为开端点。van Doorn–Tao 的 v1 注 9 和 v2 注 7 以违反这一端点完成全范围否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0503484be6e03082a1a0950615946ce8b5284a97a851079b3271b385055ffa21",
+  "repository": "lean4human/L4H-20261214-233153-2253-SequenceResiduesLieInLowerHalfModuloPrimeSquares",
+  "reviewer_operation": "site-review-d8GwoYBg1afDDpi7dBuMQgfzOninJ3_Ggkf5gikBKvQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "跨页问句的原子条件是正整数、无穷严格递增、对每个正下标和每个素数 p 取模 p² 的标准余数，并要求 1 ≤ r < p²/2。冻结 Lean 通过补零和去掉该标记给出双向转换，正模数和乘二确保余数与端点逐值一致。假设见证存在，由 a i ≥ i 取充分大的项 n。素数定理给出 √n < p < √(2n)，所以 n < p² < 2n，取模余数为 n 且 2n > p²。这对所有充分大的正整数成立，从而排除每个无限严格递增候选。原刊从余数条件推出二元和无平方因子，因为两余数之和严格位于 0 与 p² 之间，含对角 i = j。第 179 页的多项式增长猜想是独立问题。",
+  "source_digest": "98702edc3c6ed3668197b0f941689a351f2fea184e6b4886079d8a52c9338cd3",
+  "target_id": "proposition"
+}
