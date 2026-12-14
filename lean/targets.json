@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "26553bd374e3b3ae634d0c4dc182b3e777da0df7a4040e933cd52408ddb88c0a",
-      "source": {
-        "revision": "429efa2a60fe9fe0039a0a8063223e03a9a9bd9f",
-        "path": "README.md",
-        "sha256": "98702edc3c6ed3668197b0f941689a351f2fea184e6b4886079d8a52c9338cd3",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "End of printed p. 179 and opening paragraph of p. 180 (PDF pages 9–10). The question begins “Is there a sequence of integers” and continues with the lower-half residue test.",
-        "prior_credit": "Erdős proposed the residue condition and observed that it implies squarefreeness of all pairwise sums. The fixed Erdős Problems entry records the prime-interval obstruction. Wouter van Doorn and Terence Tao give the prime number theorem argument in v1 Remark 9 and v2 Remark 7, crediting that entry."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an infinite strictly increasing sequence of positive integers $1\\le a_1<a_2<\\cdots$ such that, for every $i\\ge1$ and every prime $p$, the least nonnegative residue $r$ of $a_i$ modulo $p^2$ satisfies $1\\le r<p^2/2$?",
@@ -35,7 +23,43 @@
           "title": "厄尔德什关于素数平方模下半区余数序列的存在性问题",
           "value": "该余数条件若成立，就能用同一个办法保证所有二元和避开每个素数的平方。形式化这一存在性问题可以精确表达充分大的素数的分布如何排除该余数条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第零项只作标记且免检。实际项从一开始。p = 2 时只允许余数一，端点二排除。p = 3 时允许余数四，清除分母保留了这一边界。",
+        "correspondence": {
+          "conclusion": "存在性命题要求所有受检验余数同时满足 1 ≤ r 与 2r < p²。书面答案为否，足以否证该完整存在式。",
+          "correspondence": "由原文序列补上 a 0 = 0，保留正下标原值，得到 StrictMono 并保留全部余数检验。反之限制到正下标，由严格单调性得各项为正，取模和放大二倍给出原文的完整条件。",
+          "definitions": "冻结稿第 13、35 行定义正模数的最小非负余数。Target.lean 第 9 行用自然数取模表示同一个代表，第 10 行以倍乘二表达原文 p²/2。",
+          "hypotheses": "无穷严格递增正整数序列。对每个正下标和每个素数，检验相应项模该素数平方的最小非负余数。Lean 的零起表示由 a 0 = 0 和 1 ≤ i 配合实现。",
+          "reviewer": "site-review-d8GwoYBg1afDDpi7dBuMQgfzOninJ3_Ggkf5gikBKvQ",
+          "scope": "本题对应跨页的下半余数问。第 179 页前一段另有关于无平方因子二元和序列的多项式增长猜想。补零标记只用于当前题的形式表示。",
+          "source_statement": "Er81h 印刷第 179 页最后一行以 “Is there a sequence of integers” 开始，第 180 页首段给出模素数平方的余数条件及其对和的推论。冻结稿第 5、31 行保留存在性问句。"
+        },
+        "dependencies": "声明文本导入 Mathlib，并使用自然数算术、Nat.Prime 与 StrictMono。外部书面否证依赖素数定理。此次审核覆盖冻结文本、目标字节摘要与 KaTeX 渲染，目标 elaboration 和站内证明验收在审查范围之外。",
+        "domains": "原文实际项为正整数，Lean 用自然数函数加零并限制正下标。素数取自然数中的 Nat.Prime，余数也取自然数。",
+        "evidence": {
+          "audit_sha256": "52c9a62091ff912240e0e7e1081e25f067000d36c0f9f9c023c83578d9b5122e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0503484be6e03082a1a0950615946ce8b5284a97a851079b3271b385055ffa21"
+        },
+        "nonvacuity": "单项一满足全部模条件。任一冻结序列若存在都满足 a i ≥ i，必取到充分大的项，因此书面否证覆盖所有序列候选。",
+        "preparer": "site-publication-429efa2a60fe9fe0039a0a8063223e03a9a9bd9f",
+        "reviewer": "site-review-d8GwoYBg1afDDpi7dBuMQgfzOninJ3_Ggkf5gikBKvQ",
+        "source_sha256": "98702edc3c6ed3668197b0f941689a351f2fea184e6b4886079d8a52c9338cd3",
+        "target_digest": "26553bd374e3b3ae634d0c4dc182b3e777da0df7a4040e933cd52408ddb88c0a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "End of printed p. 179 and opening paragraph of p. 180 (PDF pages 9–10). The question begins “Is there a sequence of integers” and continues with the lower-half residue test.",
+        "path": "README.md",
+        "prior_credit": "Erdős proposed the residue condition and observed that it implies squarefreeness of all pairwise sums. The fixed Erdős Problems entry records the prime-interval obstruction. Wouter van Doorn and Terence Tao give the prime number theorem argument in v1 Remark 9 and v2 Remark 7, crediting that entry.",
+        "revision": "429efa2a60fe9fe0039a0a8063223e03a9a9bd9f",
+        "sha256": "98702edc3c6ed3668197b0f941689a351f2fea184e6b4886079d8a52c9338cd3"
+      },
+      "state": "ready",
+      "target_digest": "26553bd374e3b3ae634d0c4dc182b3e777da0df7a4040e933cd52408ddb88c0a"
     }
   }
 }
